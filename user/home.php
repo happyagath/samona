@@ -138,13 +138,23 @@ data-bs-slide="next">
 
 <div class="col-md-6">
 
-<h3>🏢 À propos de Samona</h3>
+<h3>🏢 À propos Beauty market online BUTEMBO.</h3>
 
 <p class="text-muted">
+# Online Beauty Products Marketplace
 
-Samona Boutique est une entreprise spécialisée dans la vente de produits de beauté,
-cosmétiques et accessoires vestimentaires modernes.
-Nous proposons des articles de qualité pour sublimer votre style au quotidien.
+## Votre destination en ligne pour la beauté, la mode et l'élégance
+
+Découvrez une large sélection de produits de beauté, cosmétiques, parfums, perruques, bijoux, sacs, chaussures et accessoires de mode soigneusement sélectionnés pour répondre à tous vos besoins.
+
+Profitez d'une expérience d'achat simple, rapide et sécurisée. Nous vous proposons des produits de qualité à des prix compétitifs, avec un service fiable et une livraison efficace.
+
+**Sublimez votre beauté, affirmez votre style et faites vos achats en toute confiance sur Online Beauty Products Marketplace.**
+
+**Boutons :**
+
+* 🛒 Acheter maintenant
+* 📦 Découvrir nos produits
 
 </p>
 
@@ -194,9 +204,9 @@ style="height:300px; object-fit:cover;">
 
 <p><b>📍 Adresse :</b> Butembo, RDC</p>
 
-<p><b>📧 Email :</b> contact@samona.com</p>
+<p><b>📧 Email :</b> happyagath40@gmail.com</p>
 
-<p><b>📱 Téléphone :</b> +243 XXX XXX XXX</p>
+<p><b>📱 Téléphone :</b> +243 838 146 715</p>
 
 <p><b>🕒 Horaires :</b> Lundi - Samedi (8h - 18h)</p>
 

@@ -11,7 +11,7 @@ if(session_status() === PHP_SESSION_NONE){
 
 <meta charset="UTF-8">
 
-<title>Samona Boutique</title>
+<title>Beauty market online BUTEMBO</title>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -35,7 +35,7 @@ if(session_status() === PHP_SESSION_NONE){
 
 <!-- LOGO -->
 <a class="navbar-brand fw-bold" href="../user/home.php">
-🛍 Samona
+🛍Beauty market online BUTEMBO
 </a>
 
 

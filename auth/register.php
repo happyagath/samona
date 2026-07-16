@@ -64,7 +64,7 @@ $message="Compte créé avec succès. Attendez la validation de l'administrateur
 <meta charset="UTF-8">
 
 
-<title>Inscription - Samona Boutique</title>
+<title>Inscription - Beauty market online BUTEMBO</title>
 
 
 
@@ -111,8 +111,7 @@ href="../assets/css/style.css">
 <h2 class="text-center mb-3">
 
 
-✨ Samona Boutique
-
+✨ Beauty market online BUTEMBO
 
 </h2>
 

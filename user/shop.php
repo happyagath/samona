@@ -12,7 +12,7 @@ $products = $conn->query("SELECT * FROM products")->fetchAll();
 <div class="container mt-4">
 
 
-<h2 class="mb-4">🛍 Boutique Samona</h2>
+<h2 class="mb-4">🛍 Beauty market online butembo</h2>
 
 
 
@@ -29,6 +29,7 @@ class="form-control"
 placeholder="🔎 Rechercher un produit...">
 
 </div>
+
 
 
 
@@ -175,3 +176,13 @@ search.addEventListener("keyup", filterProducts);
 filter.addEventListener("change", filterProducts);
 
 </script>
+<?php
+include("../config/db.php");
+
+$categorie_id = isset($_GET['categorie']) ? (int)$_GET['categorie'] : 0;
+?>
+<a href="https://wa.me/243838146715?text=Bonjour,%20je%20veux%20acheter%20le%20produit%20<?= urlencode($produit['nom']); ?>"
+class="btn btn-success"
+target="_blank">
+<i class="fab fa-whatsapp"></i> Commander via WhatsApp
+</a>

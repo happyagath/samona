@@ -453,3 +453,30 @@ Voir les produits
 
 
 <?php include "../includes/footer.php"; ?>
+<?php
+// On génère le lien WhatsApp seulement si le panier contient des articles
+if (count($cart) > 0) {
+    $message = "Bonjour SAMONA Fashion,%0AJe souhaite commander :%0A";
+
+    $total_wa = 0;
+
+    // Utilisation de la variable $cart issue de la base de données au lieu de $_SESSION['cart']
+    foreach($cart as $item){
+        $message .= "- ".$item['name']." x ".$item['quantity']."%0A";
+        $total_wa += $item['price'] * $item['quantity'];
+    }
+
+    $message .= "%0ATotal : ".$total_wa." USD";
+    ?>
+
+    <div class="container text-center mt-3 mb-5">
+        <a href="https://wa.me/243838146715?text=<?=$message;?>"
+        class="btn btn-success btn-lg"
+        target="_blank">
+        <i class="fab fa-whatsapp"></i> Confirmer la commande sur WhatsApp
+        </a>
+    </div>
+
+<?php 
+} 
+?>

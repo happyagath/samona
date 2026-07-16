@@ -98,7 +98,7 @@ Total : <?= $total ?> $
 
 
 
-<a href="paiement.php" class="btn btn-success">
+<a href="Paiement.php" class="btn btn-success">
 
 Continuer vers paiement
 

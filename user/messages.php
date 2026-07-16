@@ -66,7 +66,7 @@ $messages=$stmt->fetchAll();
 
 <h2>
 
-Contacter Samona
+Contacter Paiement Beauty market online BUTEMBO
 
 </h2>
 

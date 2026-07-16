@@ -1,5 +1,5 @@
 <footer class="bg-dark text-white text-center p-3 mt-5">
-    <p>&copy;2026 -© 2026 Happy Agath- Projet tutorée de fin d'etudes au FAB à BUTEMBO
+    <p>&copy; -© 2026 Happy Agath- Projet tutorée de fin d'etudes au FAB à BUTEMBO
 Beauté ✨ Mode 👗 Accessoires 💎
 
     <footer class="bg-dark text-white mt-5">

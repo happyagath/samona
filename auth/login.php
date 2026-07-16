@@ -17,13 +17,26 @@ if (isset($_POST['login'])) {
         // Vérification du mot de passe hashé
         if (password_verify($password, $user['password'])) {
 
-            // Création de session
-            $_SESSION['user_id'] = $user['id'];
-            $_SESSION['user_name'] = $user['name'];
-            $_SESSION['user_email'] = $user['email'];
+            $username = $user['username'] ?? $user['name'] ?? $user['full_name'] ?? 'Utilisateur';
+            $role = strtolower($user['role'] ?? 'client');
 
-            // Redirection vers dashboard
-            header("Location: ../dashboard.php");
+            // Création de session compatible avec l’admin et l’espace client
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['user_name'] = $username;
+            $_SESSION['user_email'] = $user['email'];
+            $_SESSION['user'] = [
+                'id' => $user['id'],
+                'username' => $username,
+                'email' => $user['email'],
+                'role' => $role
+            ];
+
+            // Redirection selon le rôle
+            if ($role === 'admin') {
+                header("Location: ../admin/dashboard.php");
+            } else {
+                header("Location: ../user/home.php");
+            }
             exit();
 
         } else {

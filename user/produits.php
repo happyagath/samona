@@ -8,7 +8,7 @@ $produits = $stmt->fetchAll();
 <!DOCTYPE html>
 <html>
 <head>
-<title>Produits SAMONA</title>
+<title>Produits Beauty market online butembo</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
@@ -46,3 +46,4 @@ Ajouter au panier
 
 </body>
 </html>
+

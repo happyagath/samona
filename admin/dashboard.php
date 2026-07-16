@@ -80,7 +80,8 @@ href="../assets/css/admin.css">
 
 
 <h3 class="text-white text-center mb-4">
-Samona Admin
+    Beauty market online BUTEMBO
+
 </h3>
 
 

@@ -2,16 +2,32 @@
 session_start();
 include "../config/db.php";
 
-if(!isset($_SESSION['user']) || $_SESSION['user']['role']!="admin"){
+if (!isset($_SESSION['user']) || $_SESSION['user']['role'] != "admin") {
     header("Location: ../index.php");
     exit();
 }
 
-$id = $_GET['id'];
+if (!isset($_GET['id']) || empty($_GET['id'])) {
+    header("Location: products.php");
+    exit();
+}
 
-$stmt = $conn->prepare("DELETE FROM products WHERE id=?");
-$stmt->execute([$id]);
+$id = (int) $_GET['id'];
 
-header("Location: products.php");
-exit();
+$conn->beginTransaction();
+
+try {
+    $stmt = $conn->prepare("DELETE FROM cart WHERE product_id = ?");
+    $stmt->execute([$id]);
+
+    $stmt = $conn->prepare("DELETE FROM products WHERE id = ?");
+    $stmt->execute([$id]);
+
+    $conn->commit();
+    header("Location: products.php");
+    exit();
+} catch (PDOException $e) {
+    $conn->rollBack();
+    die("Erreur lors de la suppression du produit : " . $e->getMessage());
+}
 ?>

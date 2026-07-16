@@ -1,21 +1,32 @@
 <?php
 session_start();
-include("../config/db.php");
+require_once("../config/db.php");
 
-if(!isset($_SESSION['commande_id'])){
-    echo "Aucune facture disponible";
-    exit();
+// Vérifier la connexion
+if (!isset($conn)) {
+    die("Erreur : connexion à la base de données impossible.");
 }
 
-$id = $_SESSION['commande_id'];
+// Vérifier la session
+if (!isset($_SESSION['commande_id'])) {
+    die("Aucune facture disponible.");
+}
 
-$stmt = $conn->prepare("SELECT * FROM commandes WHERE id = ?");
-$stmt->execute([$id]);
-$cmd = $stmt->fetch();
+$id = (int) $_SESSION['commande_id'];
 
-if(!$cmd){
-    echo "Commande introuvable";
-    exit();
+try {
+
+    $stmt = $conn->prepare("SELECT * FROM commandes WHERE id = ?");
+    $stmt->execute([$id]);
+
+    $cmd = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$cmd) {
+        die("Commande introuvable.");
+    }
+
+} catch (PDOException $e) {
+    die("Erreur : " . $e->getMessage());
 }
 ?>
 
@@ -23,59 +34,87 @@ if(!$cmd){
 <html lang="fr">
 
 <head>
+
 <meta charset="UTF-8">
-<title>Facture SAMONA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Facture - Online Beauty Products Marketplace</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
+
 body{
-    background: linear-gradient(120deg, #111, #333);
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: Arial;
+    background:linear-gradient(135deg,#111,#444);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, Helvetica, sans-serif;
 }
 
 .facture-box{
-    width: 420px;
-    background: white;
-    border-radius: 15px;
-    padding: 25px;
-    box-shadow: 0px 10px 30px rgba(0,0,0,0.4);
-    text-align: center;
+    width:450px;
+    background:#fff;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 8px 25px rgba(0,0,0,.3);
 }
 
 .logo{
-    font-size: 28px;
-    font-weight: bold;
-    color: black;
+    text-align:center;
+    font-size:30px;
+    font-weight:bold;
+    color:#000;
 }
 
 .badge-status{
-    padding: 5px 12px;
-    border-radius: 20px;
-    background: green;
-    color: white;
-    font-size: 12px;
+    display:inline-block;
+    padding:6px 15px;
+    border-radius:20px;
+    background:#198754;
+    color:#fff;
+    font-size:13px;
 }
 
 .info{
-    text-align: left;
-    margin-top: 20px;
+    margin-top:20px;
+}
+
+.info p{
+    margin-bottom:10px;
 }
 
 .total{
-    font-size: 22px;
-    font-weight: bold;
-    color: #e63946;
-    margin-top: 15px;
+    margin-top:20px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    color:#dc3545;
 }
 
 .btn-print{
-    margin-top: 20px;
+    margin-top:20px;
 }
+
+@media print{
+
+    body{
+        background:#fff;
+    }
+
+    .btn-print,
+    .btn-retour{
+        display:none;
+    }
+
+    .facture-box{
+        box-shadow:none;
+        border:1px solid #ddd;
+    }
+
+}
+
 </style>
 
 </head>
@@ -84,37 +123,56 @@ body{
 
 <div class="facture-box">
 
-    <div class="logo">✨ SAMONA</div>
-    <p class="text-muted">Facture officielle</p>
+    <div class="logo">
+        Online Beauty Products Marketplace
+    </div>
 
-    <span class="badge-status">PAYÉE</span>
+    <p class="text-center text-muted">
+        Facture officielle
+    </p>
 
-    <div class="info mt-4">
+    <div class="text-center">
+        <span class="badge-status">PAYÉE</span>
+    </div>
 
-        <p><strong>Facture N°:</strong> <?= $cmd['id']; ?></p>
-        <p><strong>Date:</strong> <?= $cmd['date_commande']; ?></p>
-        <p><strong>Mode de paiement:</strong> <?= $cmd['paiement']; ?></p>
+    <hr>
+
+    <div class="info">
+
+        <p>
+            <strong>Facture N° :</strong>
+            <?= htmlspecialchars($cmd['id']) ?>
+        </p>
+
+        <p>
+            <strong>Date :</strong>
+            <?= htmlspecialchars($cmd['date_commande']) ?>
+        </p>
+
+        <p>
+            <strong>Mode de paiement :</strong>
+            <?= isset($cmd['paiement']) ? htmlspecialchars($cmd['paiement']) : "Non renseigné"; ?>
+        </p>
 
     </div>
 
     <div class="total">
-        Total: <?= $cmd['total']; ?> $
+        Total : <?= number_format((float)$cmd['total'], 2, ',', ' ') ?> $
     </div>
 
-    <p class="text-success mt-3">
-        ✔ Paiement confirmé avec succès
+    <p class="text-success text-center mt-3">
+        ✔ Paiement confirmé avec succès.
     </p>
 
-    <button onclick="window.print()" class="btn btn-dark btn-print w-100">
-        Imprimer la facture
+    <button onclick="window.print()" class="btn btn-dark w-100 btn-print">
+        🖨️ Imprimer la facture
     </button>
 
-    <a href="../index.php" class="btn btn-outline-secondary w-100 mt-2">
+    <a href="../index.php" class="btn btn-outline-secondary w-100 mt-2 btn-retour">
         Retour à la boutique
     </a>
 
 </div>
 
 </body>
-
 </html>
